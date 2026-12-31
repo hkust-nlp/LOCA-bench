@@ -276,6 +276,7 @@ def make_aihubmix_api_request(
     reasoning_max_tokens: Optional[int] = None,
     reasoning_enabled: bool = True,
     reasoning_exclude: bool = False,
+    timeout: int = 60,
 ):
     """Make AIHubMix API request with retry logic.
 
@@ -625,7 +626,7 @@ def make_aihubmix_api_request(
                 aihubmix_api_url,
                 headers=headers,
                 json=json_data,
-                timeout=60
+                timeout=timeout
             )
             if verbose:
                 print(f"Response status: {response.status_code}")
@@ -1307,6 +1308,7 @@ def run_single_task(
                 aihubmix_api_url=f"{base_url}/chat/completions",
                 tools=tools[0] if tools else None,
                 max_retries=max_retries,
+                timeout=timeout,
                 temperature=1.0,
                 top_p=1.0,
                 max_tokens=max_tokens,
@@ -1764,6 +1766,7 @@ def run_single_task(
                         aihubmix_api_url=f"{base_url}/chat/completions",
                         tools=None,  # Don't allow tool calls for summary
                         max_retries=max_retries,
+                        timeout=timeout,
                         temperature=0.7,
                         top_p=1.0,
                         max_tokens=max_tokens,
@@ -2404,7 +2407,7 @@ def run_config_combinations(
     model: str = "gpt-5-nano",
     max_tool_uses: int = 500,
     max_tokens: int = 32768,
-    timeout: int = 600,
+    timeout: int = 60,
     max_workers: Optional[int] = None,
     max_retries: int = 50,
     initial_retry_delay: float = 2.0,

@@ -90,7 +90,7 @@ def run_command(
             help="API request timeout in seconds.",
             rich_help_panel="API Settings",
         ),
-    ] = 600,
+    ] = 60,
     # Execution
     max_workers: Annotated[
         int,
